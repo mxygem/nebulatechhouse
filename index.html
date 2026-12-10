@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nebula Tech House</title>
-  <meta name="description" content="Nebula Tech House: building things among the stars.">
+  <meta name="description" content="Nebula Tech House builds and hosts websites for local Arizona businesses. A service of Nebula Labs LLC, Tempe, Arizona.">
   <meta name="theme-color" content="#05040f">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g'><stop offset='0' stop-color='%23fff'/><stop offset='.35' stop-color='%23c084fc'/><stop offset='1' stop-color='%2305040f' stop-opacity='0'/></radialGradient></defs><circle cx='50' cy='50' r='48' fill='url(%23g)'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,12 +20,12 @@
       --cyan: #22d3ee;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    html, body { min-height: 100%; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-      overflow: hidden;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -81,12 +81,51 @@
     main {
       position: relative;
       z-index: 2;
-      height: 100%;
+    }
+    .hero-wrap {
+      min-height: 100vh;
+      min-height: 100svh;
       display: grid;
       place-items: center;
       text-align: center;
       padding: 2rem;
     }
+    .content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+    .content section { margin-bottom: 3.5rem; }
+    .content h2 {
+      font-weight: 500;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .content p, .content li {
+      font-weight: 300;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .content p + p { margin-top: 1rem; }
+    .cards {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .cards li {
+      padding: 1.25rem;
+      border: 1px solid rgba(236, 233, 255, .15);
+      border-radius: 14px;
+      background: rgba(5, 4, 15, .55);
+      backdrop-filter: blur(6px);
+    }
+    .cards strong { display: block; font-weight: 500; color: #fff; margin-bottom: .35rem; }
+    a { color: var(--cyan); }
+    a:hover { color: #fff; }
     .hero { max-width: 900px; }
     .eyebrow {
       font-size: .8rem;
@@ -145,10 +184,10 @@
       animation: spin 6s linear infinite;
     }
     footer {
-      position: fixed;
-      bottom: 1.25rem;
-      left: 0; right: 0;
+      position: relative;
       z-index: 2;
+      padding: 0 1rem 2rem;
+      line-height: 1.8;
       text-align: center;
       font-size: .75rem;
       letter-spacing: .15em;
@@ -172,15 +211,38 @@
   <canvas id="stars" aria-hidden="true"></canvas>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">Transmission incoming</p>
-      <h1>Nebula Tech House</h1>
-      <p class="tagline">Where ideas condense into technology.</p>
-      <div class="orbit" aria-hidden="true"></div>
-    </section>
+    <div class="hero-wrap">
+      <section class="hero">
+        <p class="eyebrow">Tempe, Arizona</p>
+        <h1>Nebula Tech House</h1>
+        <p class="tagline">Websites for local Arizona businesses.</p>
+        <div class="orbit" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <div class="content">
+      <section id="about">
+        <h2>What we do</h2>
+        <p>Nebula Tech House designs, builds and hosts websites for small local businesses around Tempe, Phoenix and Scottsdale. If your shop, restaurant or service business has no website, or one that's out of date, we can get you a fast, good-looking site without the hassle.</p>
+      </section>
+
+      <section id="services">
+        <h2>Services</h2>
+        <ul class="cards">
+          <li><strong>Website design and build</strong>A site that fits your business, with your hours, location, menu or services, and photos.</li>
+          <li><strong>Hosting</strong>We host your site and keep it online, on our domain or your own.</li>
+          <li><strong>Updates</strong>Need to change a price, add an item or update your hours? Tell us and we'll handle it.</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Email <a href="mailto:gem@nebulatechhouse.com">gem@nebulatechhouse.com</a> and tell us about your business.</p>
+      </section>
+    </div>
   </main>
 
-  <footer>&copy; <span id="year"></span> Nebula Tech House</footer>
+  <footer>&copy; <span id="year"></span> Nebula Labs LLC. Nebula Tech House is a service of Nebula Labs LLC, Tempe, Arizona.<br><a href="/privacy.html">Privacy Policy</a> &middot; <a href="mailto:gem@nebulatechhouse.com">gem@nebulatechhouse.com</a></footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
