@@ -280,6 +280,66 @@
       const palette = ["255,250,240", "255,228,196", "255,214,170", "255,200,200"];
       let w, h, dpr, stars = [], shooting = null;
       let mouseX = 0, mouseY = 0, offX = 0, offY = 0;
+      const GEM_TINT = "255,200,170";
+      const gemPlace = () => w < 640
+        ? { cx: w * 0.76, cy: h * 0.12, size: w * 0.36 }
+        : { cx: w * 0.82, cy: h * 0.22, size: Math.min(w, h) * 0.3 };
+      // ---- The Gemini constellation, drawn faintly in one corner ----
+      // Real positions (RA hours, Dec degrees) and magnitudes; lines follow the usual stick figure.
+      const GEM = {
+        castor:  [7.576, 31.89, 1.6], pollux: [7.755, 28.03, 1.1], alhena: [6.629, 16.40, 1.9],
+        mebsuta: [6.732, 25.13, 3.0], tejat:  [6.383, 22.51, 2.9], propus: [6.248, 22.51, 3.3],
+        wasat:   [7.335, 21.98, 3.5], mekbuda:[7.068, 20.57, 3.9], alzirr: [6.755, 12.90, 3.4],
+        kappa:   [7.740, 24.40, 3.6], iota:   [7.428, 27.80, 3.8], tau:    [7.185, 30.25, 4.4],
+        theta:   [6.880, 33.96, 3.6], upsilon:[7.598, 26.90, 4.1], nu:     [6.483, 20.21, 4.2],
+        lambda:  [7.302, 16.54, 3.6],
+      };
+      const GEM_LINES = [
+        ["castor", "tau"], ["tau", "theta"], ["tau", "mebsuta"], ["mebsuta", "nu"], ["mebsuta", "tejat"],
+        ["tejat", "propus"], ["tau", "iota"], ["iota", "upsilon"], ["pollux", "upsilon"], ["upsilon", "kappa"],
+        ["upsilon", "wasat"], ["wasat", "mekbuda"], ["mekbuda", "alhena"], ["wasat", "lambda"], ["lambda", "alzirr"],
+      ];
+      function drawGemini(t, place) {
+        const { cx, cy, size } = place();
+        const pts = {};
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const [k, [ra, dec]] of Object.entries(GEM)) {
+          const x = -ra * 15 * Math.cos(24 * Math.PI / 180), y = -dec; // east to the left, as seen in the sky
+          pts[k] = [x, y];
+          minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+        }
+        const scale = size / Math.max(maxX - minX, maxY - minY);
+        const ox = cx - (minX + maxX) / 2 * scale + offX * 6, oy = cy - (minY + maxY) / 2 * scale + offY * 6;
+        const P = (k) => [ox + pts[k][0] * scale, oy + pts[k][1] * scale];
+        const breathe = reduceMotion ? 1 : 0.85 + 0.15 * Math.sin(t * 0.0006);
+        ctx.save();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(${GEM_TINT},${0.16 * breathe})`;
+        ctx.setLineDash([3, 5]);
+        ctx.beginPath();
+        for (const [a, b] of GEM_LINES) {
+          const [x1, y1] = P(a), [x2, y2] = P(b);
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+        for (const [k, v] of Object.entries(GEM)) {
+          const [x, y] = P(k);
+          const r = Math.max(0.9, 2.6 - v[2] * 0.4);
+          ctx.fillStyle = `rgba(${GEM_TINT},${0.10 * breathe})`;
+          ctx.beginPath(); ctx.arc(x, y, r * 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(255,255,255,${0.75 * breathe})`;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.font = "500 10px 'Space Grotesk', system-ui, sans-serif";
+        ctx.letterSpacing = "4px";
+        ctx.fillStyle = `rgba(${GEM_TINT},${0.32 * breathe})`;
+        ctx.textAlign = "center";
+        const [px, py] = P("pollux"), [cxs, cys] = P("castor");
+        ctx.fillText("GEMINI", (px + cxs) / 2, Math.min(py, cys) - 16);
+        ctx.restore();
+      }
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -334,6 +394,8 @@
             ctx.fill();
           }
         }
+
+        drawGemini(t, gemPlace);
 
         if (!reduceMotion) {
           if (!shooting && Math.random() < 0.004) spawnShootingStar();
