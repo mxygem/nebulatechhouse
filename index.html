@@ -18,6 +18,9 @@
       --violet: #a855f7;
       --magenta: #ec4899;
       --cyan: #22d3ee;
+      --orange: #fb923c;
+      --coral: #ff6b6b;
+      --pink: #f472b6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { min-height: 100%; }
@@ -55,12 +58,12 @@
     }
     .nebula span:nth-child(3) {
       width: 40vmax; height: 30vmax; left: 30%; top: 50%;
-      background: radial-gradient(closest-side, rgba(34, 211, 238, .30), transparent);
+      background: radial-gradient(closest-side, rgba(255, 128, 64, .6), transparent);
       animation-duration: 65s; animation-delay: -25s;
     }
     .nebula span:nth-child(4) {
       width: 30vmax; height: 25vmax; left: 55%; top: 10%;
-      background: radial-gradient(closest-side, rgba(99, 102, 241, .40), transparent);
+      background: radial-gradient(closest-side, rgba(244, 114, 182, .45), transparent);
       animation-duration: 50s; animation-delay: -5s;
     }
     @keyframes drift {
@@ -124,8 +127,26 @@
       backdrop-filter: blur(6px);
     }
     .cards strong { display: block; font-weight: 500; color: #fff; margin-bottom: .35rem; }
-    a { color: var(--cyan); }
-    a:hover { color: #fff; }
+    a { color: var(--orange); }
+    a:hover { color: var(--pink); }
+    .content h2 {
+      background: linear-gradient(90deg, #fff 0%, var(--pink) 55%, var(--orange));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      width: fit-content;
+    }
+    .cards li { position: relative; overflow: hidden; }
+    .cards li::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--orange));
+    }
+    .cards li:nth-child(2)::before { background: linear-gradient(90deg, var(--orange), var(--coral)); }
+    .cards li:nth-child(3)::before { background: linear-gradient(90deg, var(--coral), var(--violet)); }
+    .cards li:hover { border-color: rgba(251, 146, 60, .45); }
     .hero { max-width: 900px; }
     .eyebrow {
       font-size: .8rem;
@@ -140,12 +161,12 @@
       font-size: clamp(2.8rem, 9vw, 7rem);
       line-height: .95;
       letter-spacing: -.03em;
-      background: linear-gradient(100deg, #fff 10%, #e9d5ff 40%, var(--violet) 65%, var(--magenta) 85%, var(--cyan));
+      background: linear-gradient(100deg, #fff 5%, #ffe4e6 25%, var(--pink) 45%, var(--orange) 62%, var(--violet) 82%, var(--magenta));
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      text-shadow: 0 0 60px rgba(168, 85, 247, .25);
+      text-shadow: 0 0 60px rgba(251, 146, 60, .22);
       animation: rise 1.4s .4s ease-out both, shimmer 12s linear infinite;
     }
     .tagline {
@@ -178,8 +199,8 @@
       width: 8px; height: 8px;
       margin-left: -4px;
       border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange), 0 0 22px var(--pink);
       transform-origin: 4px 36px;
       animation: spin 6s linear infinite;
     }
@@ -223,7 +244,7 @@
     <div class="content">
       <section id="about">
         <h2>What we do</h2>
-        <p>Nebula Tech House designs, builds and hosts websites for small local businesses around Tempe, Phoenix and Scottsdale. If your shop, restaurant or service business has no website, or one that's out of date, we can get you a fast, good-looking site without the hassle.</p>
+        <p>Nebula Tech House designs, builds and hosts websites for small local businesses across the Phoenix metro area. If your shop, restaurant or service business has no website, or one that's out of date, we can get you a fast, good-looking site without the hassle.</p>
       </section>
 
       <section id="services">
@@ -251,7 +272,7 @@
       const canvas = document.getElementById("stars");
       const ctx = canvas.getContext("2d");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const palette = ["255,255,255", "220,210,255", "190,230,255", "255,220,240"];
+      const palette = ["255,255,255", "220,210,255", "255,214,170", "255,200,225"];
       let w, h, dpr, stars = [], shooting = null;
       let mouseX = 0, mouseY = 0, offX = 0, offY = 0;
 
