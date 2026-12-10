@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nebula Tech House</title>
   <meta name="description" content="Nebula Tech House builds and hosts websites for local Arizona businesses. A service of Nebula Labs LLC, Tempe, Arizona.">
-  <meta name="theme-color" content="#05040f">
+  <meta name="theme-color" content="#0b0509">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g'><stop offset='0' stop-color='%23fff'/><stop offset='.35' stop-color='%23c084fc'/><stop offset='1' stop-color='%2305040f' stop-opacity='0'/></radialGradient></defs><circle cx='50' cy='50' r='48' fill='url(%23g)'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #05040f;
-      --text: #ece9ff;
-      --muted: #a9a3d1;
+      --bg: #0b0509;
+      --text: #fff0ea;
+      --muted: #e0b3a8;
       --violet: #a855f7;
       --magenta: #ec4899;
       --cyan: #22d3ee;
@@ -37,8 +37,8 @@
       position: fixed;
       inset: -20%;
       z-index: 0;
-      filter: blur(60px) saturate(130%);
-      opacity: .75;
+      filter: blur(60px) saturate(150%);
+      opacity: .85;
       pointer-events: none;
     }
     .nebula span {
@@ -49,21 +49,26 @@
     }
     .nebula span:nth-child(1) {
       width: 55vmax; height: 40vmax; left: 15%; top: 20%;
-      background: radial-gradient(closest-side, rgba(168, 85, 247, .55), transparent);
+      background: radial-gradient(closest-side, rgba(219, 39, 119, .55), transparent);
     }
     .nebula span:nth-child(2) {
       width: 45vmax; height: 35vmax; left: 45%; top: 35%;
-      background: radial-gradient(closest-side, rgba(236, 72, 153, .45), transparent);
+      background: radial-gradient(closest-side, rgba(255, 99, 71, .55), transparent);
       animation-duration: 55s; animation-delay: -10s;
     }
     .nebula span:nth-child(3) {
       width: 40vmax; height: 30vmax; left: 30%; top: 50%;
-      background: radial-gradient(closest-side, rgba(255, 128, 64, .6), transparent);
+      background: radial-gradient(closest-side, rgba(255, 159, 67, .7), transparent);
       animation-duration: 65s; animation-delay: -25s;
+    }
+    .nebula span:nth-child(5) {
+      width: 35vmax; height: 25vmax; left: 5%; top: 60%;
+      background: radial-gradient(closest-side, rgba(249, 115, 22, .4), transparent);
+      animation-duration: 70s; animation-delay: -35s;
     }
     .nebula span:nth-child(4) {
       width: 30vmax; height: 25vmax; left: 55%; top: 10%;
-      background: radial-gradient(closest-side, rgba(244, 114, 182, .45), transparent);
+      background: radial-gradient(closest-side, rgba(147, 51, 234, .35), transparent);
       animation-duration: 50s; animation-delay: -5s;
     }
     @keyframes drift {
@@ -121,9 +126,9 @@
     }
     .cards li {
       padding: 1.25rem;
-      border: 1px solid rgba(236, 233, 255, .15);
+      border: 1px solid rgba(255, 220, 200, .15);
       border-radius: 14px;
-      background: rgba(5, 4, 15, .55);
+      background: rgba(14, 5, 10, .55);
       backdrop-filter: blur(6px);
     }
     .cards strong { display: block; font-weight: 500; color: #fff; margin-bottom: .35rem; }
@@ -145,7 +150,7 @@
       background: linear-gradient(90deg, var(--pink), var(--orange));
     }
     .cards li:nth-child(2)::before { background: linear-gradient(90deg, var(--orange), var(--coral)); }
-    .cards li:nth-child(3)::before { background: linear-gradient(90deg, var(--coral), var(--violet)); }
+    .cards li:nth-child(3)::before { background: linear-gradient(90deg, var(--coral), var(--pink)); }
     .cards li:hover { border-color: rgba(251, 146, 60, .45); }
     .hero { max-width: 900px; }
     .eyebrow {
@@ -161,7 +166,7 @@
       font-size: clamp(2.8rem, 9vw, 7rem);
       line-height: .95;
       letter-spacing: -.03em;
-      background: linear-gradient(100deg, #fff 5%, #ffe4e6 25%, var(--pink) 45%, var(--orange) 62%, var(--violet) 82%, var(--magenta));
+      background: linear-gradient(100deg, #fff7ed 5%, #fed7aa 22%, var(--orange) 42%, var(--coral) 58%, var(--pink) 75%, #fbbf24 92%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -179,7 +184,7 @@
     .orbit {
       margin: 3rem auto 0;
       width: 64px; height: 64px;
-      border: 1px solid rgba(236, 233, 255, .2);
+      border: 1px solid rgba(255, 220, 200, .25);
       border-radius: 50%;
       position: relative;
       animation: rise 1.4s 1.2s ease-out both;
@@ -189,8 +194,8 @@
       position: absolute;
       inset: 26px;
       border-radius: 50%;
-      background: radial-gradient(circle, #fff, var(--violet));
-      box-shadow: 0 0 18px var(--violet);
+      background: radial-gradient(circle, #fff, #fbbf24);
+      box-shadow: 0 0 18px #fb923c;
     }
     .orbit::after {
       content: "";
@@ -212,7 +217,7 @@
       text-align: center;
       font-size: .75rem;
       letter-spacing: .15em;
-      color: rgba(169, 163, 209, .6);
+      color: rgba(224, 179, 168, .65);
     }
 
     @keyframes rise {
@@ -228,7 +233,7 @@
   </style>
 </head>
 <body>
-  <div class="nebula" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="nebula" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <canvas id="stars" aria-hidden="true"></canvas>
 
   <main>
@@ -272,7 +277,7 @@
       const canvas = document.getElementById("stars");
       const ctx = canvas.getContext("2d");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const palette = ["255,255,255", "220,210,255", "255,214,170", "255,200,225"];
+      const palette = ["255,250,240", "255,228,196", "255,214,170", "255,200,200"];
       let w, h, dpr, stars = [], shooting = null;
       let mouseX = 0, mouseY = 0, offX = 0, offY = 0;
 
